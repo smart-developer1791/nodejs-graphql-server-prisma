@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nodejs-graphql-server-prisma
+    env: node
+    plan: free
+    buildCommand: |
+      npm install
+      npm run setup
+      npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        value: "file:./dev.db"

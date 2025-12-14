@@ -1,0 +1,36 @@
+{
+  "name": "nodejs-graphql-server-prisma",
+  "version": "1.0.0",
+  "description": "Minimal Node.js GraphQL server with Prisma and GraphiQL UI, ready for Render deployment",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node server.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:reset": "prisma migrate reset --force",
+    "seed": "ts-node prisma/seed.ts",
+    "setup": "npm run prisma:generate && npm run prisma:migrate && npm run seed",
+    "clean": "rimraf prisma/migrations dev.db"
+  },
+  "keywords": [
+    "nodejs",
+    "graphql",
+    "typescript",
+    "graphiql"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.1.0",
+    "@prisma/client": "^7.1.0",
+    "graphql": "^16.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "prisma": "^7.1.0",
+    "rimraf": "^6.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

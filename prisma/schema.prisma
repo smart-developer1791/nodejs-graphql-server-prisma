@@ -1,0 +1,56 @@
+// ---------------------------
+// Prisma Schema File
+// ---------------------------
+// This is your Prisma schema file.
+// Learn more at: https://pris.ly/d/prisma-schema
+// Prisma uses this file to generate your client and define your database structure.
+// ---------------------------
+
+// ---------------------------
+// Generator: Prisma Client
+// ---------------------------
+// Generates the Prisma Client library, which you'll import in your code to interact with the database.
+generator client {
+  provider = "prisma-client-js" // Use Prisma Client JS
+}
+
+// ---------------------------
+// Datasource: Database connection
+// ---------------------------
+// Defines your database type and connection details.
+// SQLite is used here for simplicity.
+datasource db {
+  provider = "sqlite"           // Database provider
+}
+
+// ---------------------------
+// User Model
+// ---------------------------
+// Represents a user in your application.
+// Each user has multiple messages (one-to-many relation).
+model User {
+  id       String    @id @default(cuid()) // Primary key, auto-generated unique ID
+  name     String                         // User's name
+  email    String    @unique              // User's email, must be unique
+  messages Message[]                       // One-to-many relation to Message
+}
+
+// ---------------------------
+// Message Model
+// ---------------------------
+// Represents a message sent by a user.
+model Message {
+  id        String   @id @default(cuid()) // Primary key, auto-generated unique ID
+  message   String                         // Message content
+  timestamp DateTime @default(now())       // Automatically set timestamp when message is created
+  user      User     @relation(fields: [userId], references: [id]) // Foreign key relation to User
+  userId    String                         // Stores the User ID for the relation
+}
+
+// ---------------------------
+// Tips
+// ---------------------------
+// - To apply changes to the database, run:
+//     npx prisma migrate dev --name init
+// - To seed the database, use a seed script with Prisma Client.
+// - For faster queries and more features, explore Prisma Accelerate: https://pris.ly/cli/accelerate-init

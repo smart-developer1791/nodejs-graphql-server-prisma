@@ -1,0 +1,138 @@
+{
+  /*
+    ---------------------------
+    TypeScript Compiler Options
+    Detailed Technical Explanation
+    ---------------------------
+  */
+  "compilerOptions": {
+
+    /*
+      Use Node.js-specific ESM module resolution strategy.
+      Ensures that imports resolve according to Node's "type": "module" rules.
+      Required for `.js` and `.ts` files to be consistently resolved.
+    */
+    "module": "nodenext",
+
+    /*
+      Match Node.js module resolution for ESM imports.
+      Enables correct lookup of modules following Node's ESM conventions.
+    */
+    "moduleResolution": "nodenext",
+
+    /*
+      Respect "exports" field in package.json when resolving modules.
+      Important for packages that define conditional exports in Node.js ESM.
+    */
+    "resolvePackageJsonExports": true,
+
+    /*
+      Enable interoperability between CommonJS and ES Modules.
+      Allows `import foo from 'cjs-module'` syntax to work correctly.
+    */
+    "esModuleInterop": true,
+
+    /*
+      Treat each file as an isolated module.
+      Prevents TypeScript from making cross-file assumptions.
+      Important when using `ts-node` or bundlers.
+    */
+    "isolatedModules": true,
+
+    /*
+      Emit `.d.ts` declaration files alongside compiled JavaScript.
+      Required for library publishing or type consumption by other projects.
+    */
+    "declaration": true,
+
+    /*
+      Strip comments from the emitted JavaScript output.
+      Reduces file size and avoids leaking source comments to production.
+    */
+    "removeComments": true,
+
+    /*
+      Emit decorator metadata needed for NestJS and reflection-based libraries.
+      Enables runtime type information for dependency injection and GraphQL schema generation.
+    */
+    "emitDecoratorMetadata": true,
+
+    /*
+      Enable experimental decorators support.
+      Required for NestJS class decorators like @Module, @Injectable, @Resolver.
+    */
+    "experimentalDecorators": true,
+
+    /*
+      Allow default imports from modules that do not have a default export.
+      Needed for compatibility with CommonJS modules.
+    */
+    "allowSyntheticDefaultImports": true,
+
+    /*
+      Target modern JavaScript standard (ES2023) for output.
+      Ensures generated code uses latest JS features supported by Node.js 18+.
+    */
+    "target": "ES2023",
+
+    /*
+      Generate source maps for easier debugging.
+      Maps compiled JS back to original TypeScript files.
+    */
+    "sourceMap": true,
+
+    /*
+      Specify output directory for compiled JavaScript.
+      Separates TypeScript source from production-ready output.
+    */
+    "outDir": "./dist",
+
+    /*
+      Base directory to resolve non-relative module imports.
+      Useful for absolute imports in project files.
+    */
+    "baseUrl": "./",
+
+    /*
+      Enable incremental compilation.
+      Speeds up rebuilds by caching previous compilation results.
+    */
+    "incremental": true,
+
+    /*
+      Skip type checking for declaration files in `node_modules`.
+      Improves build speed; safe because external packages ship their own types.
+    */
+    "skipLibCheck": true,
+
+    /*
+      Enforce strict null checks.
+      Prevents accidental usage of null or undefined values.
+    */
+    "strictNullChecks": true,
+
+    /*
+      Ensure consistent casing of file names in imports.
+      Prevents cross-platform issues between case-sensitive and case-insensitive file systems.
+    */
+    "forceConsistentCasingInFileNames": true,
+
+    /*
+      Allow implicit 'any' types without errors.
+      Optional relaxation of type strictness; set to false for stricter type checking.
+    */
+    "noImplicitAny": false,
+
+    /*
+      Disable strict checking for function bind/call/apply.
+      Useful if legacy code uses dynamic this binding.
+    */
+    "strictBindCallApply": false,
+
+    /*
+      Allow fall-through in switch statements without error.
+      Disables the check that would normally require explicit break statements.
+    */
+    "noFallthroughCasesInSwitch": false
+  }
+}
